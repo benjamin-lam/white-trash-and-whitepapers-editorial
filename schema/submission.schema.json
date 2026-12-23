@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WHITE TRASH & WHITEPAPERS – Einreichung v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rulebookVersion",
+    "optionId",
+    "kind",
+    "title",
+    "question",
+    "readerValue",
+    "authorship",
+    "tools",
+    "sourceStatus",
+    "sources",
+    "novelty",
+    "limitations",
+    "rights",
+    "reviewAfter",
+    "content"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "rulebookVersion": {
+      "const": "2026-12-22-v1"
+    },
+    "optionId": {
+      "enum": [
+        "own-topic",
+        "been-there",
+        "radar",
+        "fundstuecke",
+        "agenda",
+        "evergreen",
+        "dossier",
+        "essay",
+        "correction"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "proposal",
+        "research-note",
+        "draft",
+        "correction"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500
+    },
+    "readerValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1500
+    },
+    "authorship": {
+      "enum": [
+        "KI",
+        "HUMAN + KI",
+        "HUMAN"
+      ]
+    },
+    "tools": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 1000
+    },
+    "sourceStatus": {
+      "enum": [
+        "not-researched",
+        "preliminary",
+        "checked",
+        "not-applicable"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "maxLength": 2048
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "status": {
+            "enum": [
+              "not-read",
+              "read",
+              "verified"
+            ]
+          }
+        }
+      }
+    },
+    "novelty": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2500
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 2500
+    },
+    "rights": {
+      "enum": [
+        "not-cleared",
+        "own-work",
+        "permission-confirmed",
+        "mixed-see-limitations"
+      ]
+    },
+    "reviewAfter": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 24000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "research-note",
+              "draft",
+              "correction"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "minLength": 1
+          },
+          "limitations": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sourceStatus": {
+            "const": "checked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "read",
+                    "verified"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authorship": {
+            "enum": [
+              "KI",
+              "HUMAN + KI"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tools": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "correction"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "optionId": {
+            "const": "correction"
+          },
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

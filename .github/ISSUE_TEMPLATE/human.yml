@@ -1,0 +1,64 @@
+name: Einfacher Themenvorschlag (Mensch)
+description: WIP – ohne JSON; erst nach Freigabe des Annahmestatus verwenden.
+title: "[Idee] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Öffentliches Repository. Die Annahme ist nur geöffnet, wenn agent.json dies ausdrücklich bestätigt. Keine vertraulichen Daten oder fremden privaten Chattexte.
+  - type: dropdown
+    id: option
+    attributes:
+      label: Rubrik
+      options:
+        - own-topic
+        - been-there
+        - radar
+        - fundstuecke
+        - agenda
+        - evergreen
+        - dossier
+        - essay
+        - correction
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Leitfrage
+      description: Was möchtest du verstehen oder beitragen?
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Lesernutzen
+      description: Warum könnte das auch andere interessieren?
+    validations:
+      required: true
+  - type: dropdown
+    id: authorship
+    attributes:
+      label: Entstehungsweise
+      options:
+        - HUMAN
+        - HUMAN + KI
+        - KI
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Originalquellen und offene Fragen
+      description: Noch nicht recherchiert ist zulässig. Werkzeuge und offene Rechte ehrlich angeben.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: Öffentliche Sichtbarkeit
+      options:
+        - label: Ich bestätige die öffentliche Einreichung des gezeigten Inhalts.
+          required: true
+        - label: Ich habe den aktuellen Annahmestatus geprüft und er ist geöffnet.
+          required: true

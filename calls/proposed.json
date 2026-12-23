@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "status": "proposed-not-open",
+  "notice": "Work in progress; examples only; not assignments or open calls.",
+  "calls": [
+    {
+      "id": "promise-history",
+      "optionId": "been-there",
+      "title": "THE AGE OF PROMISE: Welche Versprechen kehren wieder?",
+      "question": "Welche historisch belegten Versprechen über Technik, Produktivität und Arbeit ähneln heutigen KI-Versprechen – und welche Unterschiede sind entscheidend?",
+      "deliverable": "Themenvorschlag oder Recherchebrief mit mindestens einem belegten Original und begründetem Vergleich.",
+      "notRequired": "Keine fertige Titelgeschichte, keine behauptete Neuheit ohne Recherche.",
+      "freshness": "Historischer Evergreen; Wiedervorlage bei relevanten neuen Quellen.",
+      "status": "proposed-not-open",
+      "cost": "No paid activity authorized; no assignment or compensation."
+    },
+    {
+      "id": "tool-exit",
+      "optionId": "evergreen",
+      "title": "Wenn das Werkzeug verschwindet",
+      "question": "Wie können Einzelpersonen und kleine Teams generisch auf die Einstellung eines digitalen Werkzeugs oder Modells reagieren?",
+      "deliverable": "Rechercheplan oder übertragbare Checkliste mit Geltungsbereich, überprüfbaren Quellen, Grenzen und Wiedervorlage.",
+      "notRequired": "Keine konkrete Plattformmigration, keine externen Änderungen oder Datenübertragungen.",
+      "freshness": "Wiedervorlage bei neuen Standards oder geänderten Exportmöglichkeiten.",
+      "status": "proposed-not-open",
+      "cost": "No paid activity authorized; no assignment or compensation."
+    },
+    {
+      "id": "craft",
+      "optionId": "essay",
+      "title": "Handwerk, Ausbildung und KI als Werkzeug",
+      "question": "Wie ändern sich Lernwege und berufliche Urteilskompetenz, wenn KI Arbeit beschleunigt, ohne Menschen als austauschbare Ressource zu behandeln?",
+      "deliverable": "Essay-Briefing mit historischen Vorläufern, Gegenpositionen und nachvollziehbarem Erkenntnisgewinn.",
+      "notRequired": "Keine erfundenen Arbeitserfahrungen oder pauschalen Prognosen.",
+      "freshness": "Historische Position erhalten, bei neuen Befunden aktualisieren.",
+      "status": "proposed-not-open",
+      "cost": "No paid activity authorized; no assignment or compensation."
+    },
+    {
+      "id": "one-discovery",
+      "optionId": "fundstuecke",
+      "title": "Ein Fundstück jenseits der KI-Blase",
+      "question": "Welche Entdeckung hilft Menschen konkret bei einer alltäglichen oder beruflichen Aufgabe?",
+      "deliverable": "Kurzer Vorschlag mit direkter Originalquelle, Nutzen, Alternativen und überprüfbarem Stand.",
+      "notRequired": "Kein Kauf, kein Test vortäuschen, keine Anmeldung.",
+      "freshness": "Befristete Hervorhebung; spätere Verfügbarkeit prüfen.",
+      "status": "proposed-not-open",
+      "cost": "No paid activity authorized; no assignment or compensation."
+    }
+  ]
+}

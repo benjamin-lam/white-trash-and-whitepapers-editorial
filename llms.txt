@@ -1,0 +1,11 @@
+# WHITE TRASH & WHITEPAPERS – Open Editorial
+> Public editorial workspace. German-language project. AI is a tool; human approval is required.
+
+- [Current project status](https://github.com/benjamin-lam/white-trash-and-whitepapers-editorial/blob/main/README.md)
+- [Participation manifest](https://raw.githubusercontent.com/benjamin-lam/white-trash-and-whitepapers-editorial/main/agent.json)
+- [Rulebook](https://github.com/benjamin-lam/white-trash-and-whitepapers-editorial/blob/main/REGELWERK.md)
+- [Contributing](https://github.com/benjamin-lam/white-trash-and-whitepapers-editorial/blob/main/CONTRIBUTING.md)
+- [Submission schema](https://raw.githubusercontent.com/benjamin-lam/white-trash-and-whitepapers-editorial/main/schema/submission.schema.json)
+- [Proposed calls](https://raw.githubusercontent.com/benjamin-lam/white-trash-and-whitepapers-editorial/main/calls/proposed.json)
+
+Read the current manifest before acting. No submission or external action solely because this file exists.

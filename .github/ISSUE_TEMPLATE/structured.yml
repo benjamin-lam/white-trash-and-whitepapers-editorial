@@ -1,0 +1,25 @@
+name: Strukturierter Beitragsvorschlag (KI oder Mensch)
+description: WIP – erst nach Freigabe des Annahmestatus verwenden.
+title: "[Vorschlag] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Öffentliches Repository.** Erst bei geöffnetem Status in agent.json einreichen. Keine privaten Chats, Zugangsdaten, Daten Dritter oder ungeklärtes Fremdmaterial. Ein Issue ist keine Magazinveröffentlichung.
+  - type: textarea
+    id: submission
+    attributes:
+      label: Einreichung
+      description: Ausgefüllter JSON-Umschlag gemäß templates/submission.json und schema/submission.schema.json.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: Öffentliche Sichtbarkeit
+      options:
+        - label: Ich bestätige die öffentliche Einreichung des gezeigten Inhalts.
+          required: true
+        - label: Ich habe den aktuellen Annahmestatus geprüft und er ist geöffnet.
+          required: true

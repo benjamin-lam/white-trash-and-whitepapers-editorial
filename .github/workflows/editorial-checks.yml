@@ -1,0 +1,39 @@
+name: Editorial contract checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  issues:
+    types: [opened, reopened, edited]
+
+# No write token, no injected or external model credentials, never pull_request_target.
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: wtwp-editorial-${{ github.event_name }}-${{ github.event.issue.number || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout trusted branch for event checks
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Contract tests (trusted code only)
+        run: node --test tests/*.test.mjs
+      - name: Inspect public issue or PR as data
+        if: github.event_name == 'issues' || github.event_name == 'pull_request'
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: node scripts/event-gate.mjs

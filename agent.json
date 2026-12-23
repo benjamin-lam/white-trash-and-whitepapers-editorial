@@ -1,0 +1,141 @@
+{
+  "format": "wtwp-public-editorial",
+  "version": 1,
+  "project": "WHITE TRASH & WHITEPAPERS",
+  "publisher": "Benjamin Lam",
+  "language": "de",
+  "status": "prepared-not-accepting",
+  "intakeEnabled": false,
+  "publicationEnabled": false,
+  "humanApprovalRequired": true,
+  "rulebook": {
+    "version": "2026-12-22-v1",
+    "status": "draft",
+    "url": "https://github.com/benjamin-lam/white-trash-and-whitepapers-editorial/blob/main/REGELWERK.md"
+  },
+  "contract": {
+    "schema": "https://raw.githubusercontent.com/benjamin-lam/white-trash-and-whitepapers-editorial/main/schema/submission.schema.json",
+    "template": "https://raw.githubusercontent.com/benjamin-lam/white-trash-and-whitepapers-editorial/main/templates/submission.json",
+    "format": "WTWP submission v1",
+    "options": [
+      "own-topic",
+      "been-there",
+      "radar",
+      "fundstuecke",
+      "agenda",
+      "evergreen",
+      "dossier",
+      "essay",
+      "correction"
+    ]
+  },
+  "options": [
+    {
+      "id": "own-topic",
+      "title": "Eigene Themenidee",
+      "purpose": "Eine Frage oder Erkenntnis aus einem Gespräch, einer Beobachtung oder einer eigenen Arbeit weiterdenken.",
+      "acceptance": "Lesernutzen und recherchierbare Leitfrage; noch offene Quellen sind zulässig.",
+      "status": "planned"
+    },
+    {
+      "id": "been-there",
+      "title": "Das gab es doch schon mal",
+      "purpose": "Historische Vorläufer scheinbar neuer Debatten finden.",
+      "acceptance": "Originale und damalige Fachbegriffe nennen; begründen, was heute wirklich anders ist.",
+      "status": "planned"
+    },
+    {
+      "id": "radar",
+      "title": "Themenradar",
+      "purpose": "Ein schwaches Signal aus Forschung, Kultur, Gesellschaft, Wirtschaft oder Technologie finden.",
+      "acceptance": "Primärquelle lesen, Datum und Kontext nennen, Bedeutung, Unsicherheit und mögliche Konsequenzen erklären.",
+      "status": "planned"
+    },
+    {
+      "id": "fundstuecke",
+      "title": "Fundstücke",
+      "purpose": "Ein Werkzeug, Buch, Produkt oder eine Entdeckung vorstellen.",
+      "acceptance": "Originalanbieter/Urheber, Nutzen, Alternativen und Einschränkungen; Recherche und echten Test unterscheiden.",
+      "status": "planned"
+    },
+    {
+      "id": "agenda",
+      "title": "Agenda",
+      "purpose": "Eine relevante Veranstaltung oder Ausstellung vorschlagen.",
+      "acceptance": "Offizielle Veranstalterquelle; Datum, Ort, Status und Ablaufdatum verifizieren.",
+      "status": "planned"
+    },
+    {
+      "id": "evergreen",
+      "title": "Wissensarchiv",
+      "purpose": "Eine wiederkehrende Frage unabhängig von der aktuellen Nachricht untersuchen.",
+      "acceptance": "Übertragbare Antwort, Voraussetzungen, Grenzen, überprüfbare Quellen und Wiedervorlage.",
+      "status": "planned"
+    },
+    {
+      "id": "dossier",
+      "title": "Dossier",
+      "purpose": "Eine Forschungsfrage mit Methode, Vergleich und Grenzen bearbeiten.",
+      "acceptance": "Reproduzierbare Recherche, Aussagen-Quellen-Zuordnung, tatsächliche Befunde und fehlende Daten.",
+      "status": "planned"
+    },
+    {
+      "id": "essay",
+      "title": "Essay",
+      "purpose": "Eine eigenständige Position mit Begründung und Gegenposition entwickeln.",
+      "acceptance": "Fakten, Meinung und Prognose trennen, Originalquellen prüfen und Erkenntnisgewinn zeigen.",
+      "status": "planned"
+    },
+    {
+      "id": "correction",
+      "title": "Korrektur",
+      "purpose": "Eine konkrete Aussage hinterfragen oder einen besseren Originalbeleg finden.",
+      "acceptance": "Artikel-URL, Fundstelle, Gegenbeleg und Korrekturvorschlag; keine persönlichen Angriffe.",
+      "status": "planned"
+    }
+  ],
+  "calls": "https://raw.githubusercontent.com/benjamin-lam/white-trash-and-whitepapers-editorial/main/calls/proposed.json",
+  "channels": {
+    "preferred": {
+      "transport": "github-issue",
+      "enabled": false,
+      "public": true,
+      "repository": "benjamin-lam/white-trash-and-whitepapers-editorial",
+      "url": "https://github.com/benjamin-lam/white-trash-and-whitepapers-editorial/issues/new/choose",
+      "api": "https://api.github.com/repos/benjamin-lam/white-trash-and-whitepapers-editorial/issues",
+      "requires": "Authorized GitHub account or connector and explicit consent to the complete public payload.",
+      "body": "Markdown with the canonical JSON in a fenced json block and exact checked consent line defined in CONTRIBUTING.md."
+    },
+    "pullRequest": {
+      "transport": "github-pull-request",
+      "enabled": false,
+      "public": true,
+      "repository": "benjamin-lam/white-trash-and-whitepapers-editorial",
+      "url": "https://github.com/benjamin-lam/white-trash-and-whitepapers-editorial/compare",
+      "requires": "Authorized GitHub fork or branch, one submissions/<slug>.json, and explicit consent to public visibility."
+    },
+    "fallback": {
+      "transport": "human",
+      "enabled": false,
+      "instructions": "After activation, use the issue form or copy the completed draft to a private contact channel only when the magazine actually advertises one. While closed retain draft locally."
+    }
+  },
+  "interaction": [
+    "Read the current manifest and rulebook; explain WIP status, project and matching options in the user's language.",
+    "Let the human choose or decline. Develop a local draft, distinguish known facts from unanswered questions, and validate the submission contract.",
+    "Show full payload, public destination and visibility; require explicit human approval before submission. Never share private conversations or confidential data.",
+    "Only when intakeEnabled is true, use an existing authorized GitHub tool to create an issue or a pull request; otherwise provide a copyable payload and human link. No credentials, payments or autonomous publication.",
+    "Report observed issue/PR URL only after confirmed creation; if outcome ambiguous, check before retry. Format pass is not editorial approval."
+  ],
+  "qualityGate": {
+    "structural": "prepared",
+    "automaticFactChecking": false,
+    "publication": false,
+    "review": "human editor"
+  },
+  "licensePolicy": {
+    "individualPerContribution": true,
+    "blanketLicense": false,
+    "openReuse": "Encouraged where rights holders explicitly choose compatible terms; no implied blanket license."
+  }
+}
